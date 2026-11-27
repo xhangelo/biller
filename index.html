@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4e79">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Biller">
+  <title>Biller</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Biller</h1>
+    <div class="topbar-actions">
+      <button id="btnNewBill" class="btn-ghost" type="button">New bill</button>
+      <button id="btnSettings" class="btn-ghost" type="button" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="bill-meta">
+        <div><span class="muted">Bill No.</span> <strong id="billNo">1</strong></div>
+        <div><span class="muted">Date</span> <strong id="billDate"></strong></div>
+      </div>
+      <label class="field">
+        <span>Customer name (optional)</span>
+        <input id="customer" type="text" autocomplete="off" placeholder="Walk-in customer">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add item</h2>
+      <form id="itemForm" autocomplete="off">
+        <label class="field">
+          <span>Item name</span>
+          <input id="itemName" type="text" list="pastItems" required placeholder="e.g. Sugar 1kg">
+          <datalist id="pastItems"></datalist>
+        </label>
+        <div class="row">
+          <label class="field">
+            <span>Price</span>
+            <input id="itemPrice" type="number" inputmode="decimal" step="any" min="0" required placeholder="0.00">
+          </label>
+          <label class="field">
+            <span>Quantity</span>
+            <input id="itemQty" type="number" inputmode="decimal" step="any" min="0" required value="1">
+          </label>
+        </div>
+        <div class="line-preview">Amount: <strong id="linePreview">0.00</strong></div>
+        <div class="row">
+          <button id="btnCancelEdit" type="button" class="btn-secondary" hidden>Cancel</button>
+          <button id="btnSubmit" type="submit" class="btn-primary">Add item</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Items <span id="itemCount" class="badge">0</span></h2>
+      </div>
+      <ul id="itemList" class="item-list"></ul>
+      <p id="emptyMsg" class="muted empty">No items yet. Add your first item above.</p>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <div class="total">
+      <span class="muted">Grand Total</span>
+      <strong id="grandTotal">0.00</strong>
+    </div>
+    <button id="btnPdf" type="button" class="btn-primary">Generate PDF</button>
+  </footer>
+
+  <!-- Settings -->
+  <dialog id="settingsDlg">
+    <form method="dialog" id="settingsForm">
+      <h2>Shop details</h2>
+      <p class="muted small">Printed at the top of every bill.</p>
+      <label class="field"><span>Shop / business name</span><input id="setName" type="text"></label>
+      <label class="field"><span>Address</span><textarea id="setAddress" rows="2"></textarea></label>
+      <label class="field"><span>Phone</span><input id="setPhone" type="tel"></label>
+      <div class="row">
+        <label class="field"><span>Currency symbol</span><input id="setCurrency" type="text" maxlength="4" placeholder="₹, €, $"></label>
+        <label class="field"><span>Next bill no.</span><input id="setBillNo" type="number" min="1" step="1" inputmode="numeric"></label>
+      </div>
+      <label class="field"><span>Footer note</span><input id="setFooter" type="text" placeholder="Thank you for your business!"></label>
+      <div class="row">
+        <button value="cancel" class="btn-secondary" formnovalidate>Cancel</button>
+        <button id="btnSaveSettings" value="save" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- PDF ready -->
+  <dialog id="pdfDlg">
+    <h2>Bill PDF ready</h2>
+    <p class="muted small" id="pdfInfo"></p>
+    <div class="stack">
+      <button id="btnOpenPdf" type="button" class="btn-primary">Open / Preview</button>
+      <button id="btnDownloadPdf" type="button" class="btn-secondary">Download</button>
+      <button id="btnSharePdf" type="button" class="btn-secondary" hidden>Share (WhatsApp, email…)</button>
+      <button id="btnClosePdf" type="button" class="btn-ghost">Close</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
